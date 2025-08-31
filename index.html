@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #f7faff;
+    }
+    .word {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+    input[type="text"] {
+      width: 50px;
+      height: 60px;
+      text-align: center;
+      font-size: 48px;
+      margin-right: 8px;
+      border: 3px solid #ccc;
+      border-radius: 10px;
+    }
+    button {
+      padding: 12px 30px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.1s ease;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    #feedback {
+      margin-top: 20px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="word">
+    <input type="text" maxlength="1" id="letter" aria-label="Missing first letter">oll
+    
+  </div>
+
+  <button onclick="checkAnswer()">Submit</button>
+
+  <div id="feedback" role="alert" aria-live="polite"></div>
+
+  <script>
+    function checkAnswer() {
+      const input = document.getElementById('letter').value.toLowerCase();
+      const feedback = document.getElementById('feedback');
+
+      if (input === 'd') {
+        feedback.textContent = "✅ Correct!";
+        feedback.style.color = "green";
+      } else {
+        feedback.textContent = "❌ Try again!";
+        feedback.style.color = "red";
+      }
+    }
+
+    // Optional: autofocus input on page load
+    window.onload = () => {
+      document.getElementById('letter').focus();
+    };
+  </script>
+
+</body>
+</html>
